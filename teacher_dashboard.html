@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📊 Teacher Dashboard</h2>
+        <p>Here are the latest feedback entries:</p>
+
+        {% if feedbacks %}
+        <table>
+            <tr><th>Student</th><th>Course</th><th>Rating</th><th>Comment</th></tr>
+            {% for f in feedbacks %}
+            <tr><td>{{ f[0] }}</td><td>{{ f[1] }}</td><td>{{ f[2] }}</td><td>{{ f[3] }}</td></tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No feedback submitted yet.</p>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>

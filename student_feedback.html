@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📝 Submit Course Feedback</h2>
+        <form method="POST">
+            <label>Course:</label>
+            <select name="course" required>
+                {% for c in courses %}
+                <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select><br>
+
+            <label>Rating (1–5):</label>
+            <input type="number" name="rating" min="1" max="5" required><br>
+
+            <label>Comments:</label>
+            <textarea name="comment" placeholder="Write your feedback..." required></textarea><br>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <p class="alert {{ category }}">{{ msg }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>
